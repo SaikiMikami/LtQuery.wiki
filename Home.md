@@ -1,3 +1,3 @@
 Welcome to the LtQuery wiki!
 
-- [LtQuery](../LtQuery)
+- [LtQuery](LtQuery)
