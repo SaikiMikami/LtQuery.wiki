@@ -33,7 +33,7 @@ using(var scope = provider.CreateScope())
 Case using SQL Server.
 
 ```powershell
-dotnet add package LtQuery
+dotnet add package LtQuery.SqlServer
 ```
 
 ## License
