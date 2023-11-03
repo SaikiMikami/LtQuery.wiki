@@ -30,6 +30,8 @@ using(var scope = provider.CreateScope())
 
 ## Install
 
+Case using SQL Server.
+
 ```powershell
 dotnet add package LtQuery
 ```
