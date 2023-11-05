@@ -31,7 +31,7 @@ class BlogService
 
 Write the parameter like `Lt.Arg<int>("UserId")` and pass it as an anonymous type when executing the query.
 Query caching is easy; just store it in a field.
-Since weak references are used internally, the cache will be deleted during GC if it is not retained.
+Since weak references are used internally, if it is not hold, deleted cache when running GC.
 
 LtQuery requires entity configuration to be defined in advance like EF Core.
 
