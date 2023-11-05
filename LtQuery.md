@@ -64,8 +64,7 @@ class ModelConfiguration : IModelConfiguration
     }
 }
 ```
-
-In the current version, the order of methods must match the order of constructor arguments.
+In the current version, the order of call method must match the order of constructor arguments.
 
 Next is the entity implementation.
 
