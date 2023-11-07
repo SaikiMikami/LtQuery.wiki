@@ -99,7 +99,7 @@ Next is setup.
 ```csharp
 var collection = new ServiceCollection();
 collection.AddLtQuerySqlServer(); // Use SQL Server
-collection.AddSingleton<IModelConfiguration, ModelConfiguration>();
+collection.AddSingleton<IModelConfiguration, ModelConfiguration>(); // User-defined ModelConfiguration
 collection.AddScoped<DbConnection>(_ => new SqlConnection(/*ConnectionString*/);
 var provider = collection.BuildServiceProvider();
 
