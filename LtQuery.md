@@ -114,7 +114,6 @@ using(var scope = provider.CreateScope())
 
 Require a DI container(`Microsoft.Extensions.DependencyInjection`).
 Unlike EF Core, it is not a UnitOfWork pattern, so it is recommended to keep ILtConnection somewhere.
-Alternatively, although it is forbidden, there is a method to have DbConnection using AddSingleton().
 
 ## Install
 
