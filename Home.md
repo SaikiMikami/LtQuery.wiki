@@ -55,7 +55,7 @@ class ModelConfiguration : IModelConfiguration
         modelBuilder.Entity<Post>(b =>
         {
             b.HasProperty(_ => _.Id, true);
-            b.HasOwn(_ => _.BlogId, _ => _.Blog, _ => _.Posts);
+            b.HasReference(_ => _.BlogId, _ => _.Blog, _ => _.Posts);
             b.HasProperty(_ => _.DateTime);
             b.HasProperty(_ => _.Content);
         });
