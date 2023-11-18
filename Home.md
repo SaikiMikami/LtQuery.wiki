@@ -1,3 +1,126 @@
-Welcome to the LtQuery wiki!
+LtQuery is a ORM focus on Easy-to-use and high performance. 
 
-- [LtQuery](LtQuery)
+LtQuery does not accept the input of SQL which is a string.
+Instead, call giving a diverty, tiny query object.
+
+## How to Use
+
+```csharp
+class BlogService
+{
+    readonly ILtConnection _connection;
+    public BlogService(ILtConnection connection)
+    {
+        _connection = connection;
+    }
+
+    // create query
+    static readonly Query<Blog> _query = Lt.Query<Blog>()
+        .Include(_ => _.Posts).Where(_ => _.UserId == Lt.Arg<int>("UserId"))
+        .OrderByDescending(_ => _.Date).Take(20).ToImmutable();
+
+    public IEnumerable<Blog> GetNewBlogs(int userId)
+    {
+        // execute query
+        return _connection.Select(_query, new { UserId = userId });
+    }
+}
+```
+
+Write the parameter like `Lt.Arg<int>("UserId")` and pass it as an anonymous type when executing the query.
+Query caching is easy; just store it in a field.
+Since weak references are used internally, if it is not hold, deleted cache when running GC.
+
+LtQuery requires entity configuration to be defined in advance like EF Core.
+
+```csharp
+class ModelConfiguration : IModelConfiguration
+{
+    public void Configure(IModelBuilder modelBuilder)
+    {
+        modelBuilder.Entity<User>(b =>
+        {
+            b.HasProperty(_ => _.Id, true);
+            b.HasProperty(_ => _.Name);
+            b.HasProperty(_ => _.Email);
+        });
+        modelBuilder.Entity<Blog>(b =>
+        {
+            b.HasProperty(_ => _.Id, true);
+            b.HasProperty(_ => _.Title);
+            b.HasReference(_ => _.UserId, _ => _.User, _ => _.Posts);
+            b.HasProperty(_ => _.DateTime);
+            b.HasProperty(_ => _.Content);
+        });
+        modelBuilder.Entity<Post>(b =>
+        {
+            b.HasProperty(_ => _.Id, true);
+            b.HasOwn(_ => _.BlogId, _ => _.Blog, _ => _.Posts);
+            b.HasProperty(_ => _.DateTime);
+            b.HasProperty(_ => _.Content);
+        });
+    }
+}
+```
+In the current version, the order of call method must match the order of constructor arguments.
+
+Next is the entity implementation.
+
+```csharp
+public class Blog
+{
+    public int Id { get; private set; }
+    public string Title { get; private set; }
+    public int UserId { get; private set; }
+    public DateTime DateTime { get; private set; }
+    public string Content { get; private set; }
+
+    // navigations
+    public User User { get; set; } = default!;
+    public List<Post> Posts { get; } = new();
+
+    public Blog(int id, string title, int categoryId, int userId, DateTime dateTime, string content)
+    {
+        Id = id;
+        Title = title;
+        CategoryId = categoryId;
+        UserId = userId;
+        DateTime = dateTime;
+        Content = content;
+    }
+}
+```
+This method injects parameters in the constructor.
+
+Next is setup.
+
+```csharp
+var collection = new ServiceCollection();
+collection.AddLtQuerySqlServer(); // Use SQL Server
+collection.AddSingleton<IModelConfiguration, ModelConfiguration>(); // User-defined ModelConfiguration
+collection.AddScoped<DbConnection>(_ => new SqlConnection(/*ConnectionString*/);
+var provider = collection.BuildServiceProvider();
+
+using(var scope = provider.CreateScope())
+{
+	// get ILtConnection
+	var connection = scope.ServiceProvider.GetRequiredService<ILtConnection>();
+    :
+    :
+}
+```
+
+Require a DI container(`Microsoft.Extensions.DependencyInjection`).
+Unlike EF Core, it is not a UnitOfWork pattern, so it is recommended to keep ILtConnection somewhere.
+
+## Install
+
+Case using SQL Server.
+
+```powershell
+dotnet add package LtQuery.SqlServer
+```
+
+## License
+
+`LtQuery` is licensed under the [MIT License](LICENSE).
