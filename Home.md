@@ -1,7 +1,7 @@
 LtQuery is a ORM focus on Easy-to-use and high performance. 
 
 LtQuery does not accept the input of SQL which is a string.
-Instead, call giving a diverty, tiny query object.
+Instead, give a tiny query object.
 
 ## How to Use
 
