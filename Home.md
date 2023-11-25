@@ -121,6 +121,12 @@ Case using SQL Server.
 dotnet add package LtQuery.SqlServer
 ```
 
+Case using MySQL/MariaDB.
+
+```powershell
+dotnet add package LtQuery.MySql
+```
+
 ## License
 
 `LtQuery` is licensed under the [MIT License](LICENSE).
