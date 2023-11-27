@@ -96,9 +96,7 @@ Next is setup.
 
 ```csharp
 var collection = new ServiceCollection();
-collection.AddLtQuerySqlServer(); // Use SQL Server
-collection.AddSingleton<IModelConfiguration, ModelConfiguration>(); // User-defined ModelConfiguration
-collection.AddScoped<DbConnection>(_ => new SqlConnection(/*ConnectionString*/);
+collection.AddLtQuerySqlServer(new ModelConfiguration(), _ => new SqlConnection(/*ConnectionString*/);
 var provider = collection.BuildServiceProvider();
 
 using(var scope = provider.CreateScope())
@@ -111,7 +109,39 @@ using(var scope = provider.CreateScope())
 ```
 
 Require a DI container(`Microsoft.Extensions.DependencyInjection`).
-Unlike EF Core, it is not a UnitOfWork pattern, so it is recommended to keep ILtConnection somewhere.
+`ILtConnection` creates from a connection pool..
+
+
+## Write
+
+```csharp
+class BlogService
+{
+    readonly ILtConnection _connection;
+    public BlogService(ILtConnection connection)
+    {
+        _connection = connection;
+    }
+
+    // Patterns that not using UnitsOfWork
+    public void AddBlog(Blog blog)
+    {
+        _connection.Add(blog); // execute immediately
+    }
+
+    // Patterns that using UnitsOfWork
+    public void AddBlog2(Blog blog)
+    {
+        using (var unitOfWork = _connection.CreateUnitOfWork())
+        {
+            unitOfWork.Add(blog);
+
+            unitOfWork.Commit();  // execute
+        }
+    }
+}
+```
+
 
 ## Install
 
