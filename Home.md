@@ -136,7 +136,7 @@ class BlogService
         {
             unitOfWork.Add(blog);
 
-            unitOfWork.Commit();  // execute
+            unitOfWork.Commit();  // execute all at once
         }
     }
 }
