@@ -141,7 +141,11 @@ class BlogService
     }
 }
 ```
-
+`_connection.Add()` executes the query immediately.
+Use this if you want to manage transactions yourself.
+`unitOfWork.Add()` is the standard way to write.
+Executes all the queries accumulated during `unitOfWork.Commit()`.
+Similar to EF Core, entities added with `Add()` are given an ID.
 
 ## Install
 
