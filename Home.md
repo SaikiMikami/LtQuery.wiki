@@ -123,13 +123,13 @@ class BlogService
         _connection = connection;
     }
 
-    // Patterns that not using UnitsOfWork
+    // Patterns that not using UnitOfWork
     public void AddBlog(Blog blog)
     {
         _connection.Add(blog); // execute immediately
     }
 
-    // Patterns that using UnitsOfWork
+    // Patterns that using UnitOfWork
     public void AddBlog2(Blog blog)
     {
         using (var unitOfWork = _connection.CreateUnitOfWork())
