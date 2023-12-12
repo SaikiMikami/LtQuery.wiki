@@ -109,7 +109,7 @@ using(var scope = provider.CreateScope())
 ```
 
 Require a DI container(`Microsoft.Extensions.DependencyInjection`).
-`ILtConnection` creates from a connection pool..
+`ILtConnection` creates from a connection pool.
 
 
 ## Write
